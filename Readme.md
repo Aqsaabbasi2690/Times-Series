@@ -1,14 +1,22 @@
-# Sales Forecasting Using Machine Learning & Time Series Analysis
-# 🔍 Project Overview
+# Sales Forecasting Using Machine Learning & Deep Learning
+🔍 Project Overview
 
-Accurate sales forecasting is essential for effective demand planning, inventory optimization, and strategic business decision-making.
-This project builds an end-to-end time series forecasting pipeline using both statistical models and machine learning techniques to predict daily retail sales and translate results into actionable business insights.
+Accurate sales forecasting is critical for demand planning, inventory optimization, and strategic business decision-making.
+This project presents an end-to-end time series forecasting pipeline that combines:
 
-The workflow mirrors an industry-style data science pipeline:
+Statistical Models
 
-EDA → Statistical Modeling → ML Forecasting → Evaluation → Business Insights
+Machine Learning
 
-# 📊 Dataset
+Deep Learning
+
+to predict daily retail sales and convert forecasts into actionable business insights.
+
+The workflow follows an industry-style data science lifecycle:
+
+EDA → Statistical Modeling → Machine Learning → Deep Learning → Evaluation → Business Insights
+
+# Dataset
 
 Source: Kaggle – Store Sales Time Series Forecasting
 
@@ -20,7 +28,7 @@ Time Span: Multiple years of daily data
 
 Granularity: Store × Product Family × Date
 
-Additional Signals:
+Additional Signals
 
 Holidays & events
 
@@ -30,11 +38,11 @@ Transaction volumes
 
 Store metadata (type, cluster, location)
 
-# 🧪 Project Structure
+# Project Structure
 
 SALES-FORECASTING-TIME-SERIES/
 
-├── data
+├── data/
 
 │   ├── train.csv
 
@@ -56,12 +64,17 @@ SALES-FORECASTING-TIME-SERIES/
 
 ├── ML_Time_Series_Models.ipynb
 
-├── Business_Insights_and_Forecastig.ipynb
-
 ├── Multivariate_Feature_Engineering.ipynb
 
-└── README.md
+├── DL_LSTM_Forecasting.ipynb
 
+├── Business_Insights_and_Forecasting.ipynb
+
+├── models/
+
+├── gru_sales_forecast_model.h5
+
+└── README.md
 
 # Step 1: Exploratory Data Analysis (EDA)
 
@@ -75,7 +88,7 @@ Raw sales trends
 
 Log-transformed sales
 
-Rolling mean and rolling volatility
+Rolling mean & rolling volatility
 
 Performed ADF (Augmented Dickey-Fuller) test for stationarity
 
@@ -83,9 +96,9 @@ Applied differencing to stabilize the series
 
 📌 Result
 
-The sales series is non-stationary, exhibiting strong trends and volatility — a common real-world retail pattern requiring specialized forecasting techniques.
+The sales series is non-stationary with strong trends and volatility — a realistic retail pattern that requires advanced forecasting techniques.
 
-# 📉 Step 2: Statistical Time Series Models
+# Step 2: Statistical Time Series Models
 Models Implemented
 
 ARIMA
@@ -96,7 +109,7 @@ Evaluation Metrics
 
 MAE (Mean Absolute Error)
 
-RMSE (Root Mean Squared Error)
+RMSE (Root Mean Squared Error) 
 
 | Model  | MAE   | RMSE  |
 | ------ | ----- | ----- |
@@ -104,22 +117,21 @@ RMSE (Root Mean Squared Error)
 | SARIMA | ~152k | ~205k |
 
 
+Insight
 
-📌 Insight
-
-When sales are aggregated across stores and products, clear seasonal patterns weaken, limiting the effectiveness of seasonal statistical models.
+Aggregated sales reduce seasonal visibility, limiting the effectiveness of purely statistical seasonal models.
 
 # Step 3: Machine Learning Forecasting (XGBoost)
 
-To capture non-linear demand patterns, the time series problem was reframed as a supervised learning task.
+The time series was reframed as a supervised learning problem.
 
 Feature Engineering
 
 Lag features: sales_lag_7, sales_lag_14, sales_lag_30
 
-Rolling statistics: rolling mean & rolling standard deviation
+Rolling statistics (mean & standard deviation)
 
-Transactions volume
+Transaction volume
 
 Holiday indicators
 
@@ -131,18 +143,61 @@ Model
 
 XGBoost Regressor
 
-Time-based train–test split to prevent data leakage
+Time-based train/test split to prevent data leakage
 
-# ML Performance
+ML Performance
 
 MAE ≈ 860
 
 RMSE ≈ 1,200
 
-📌 Machine learning models significantly outperformed statistical baselines, demonstrating superior ability to model complex, non-linear demand behavior.
+📌 Insight
+
+Machine learning significantly outperformed classical models by capturing non-linear demand patterns.
+
+# Step 4: Deep Learning Forecasting (LSTM & GRU)
+
+Deep learning models were implemented to capture long-term temporal dependencies.
+
+Models
+
+LSTM (Long Short-Term Memory)
+
+GRU (Gated Recurrent Unit)
+
+Results Summary
+
+| Model      | Performance        |
+| ---------- | ------------------ |
+| LSTM Base  | Moderate           |
+| LSTM Tuned | Slight improvement |
+| GRU        | **Best overall**   |
+
+
+📌 Final Model Selection
+
+The GRU model was selected due to:
+
+Lower error metrics
+
+Faster training time
+
+Better generalization
+
+More stable forecasts
+
+📈 Forecast Analysis
+
+Models successfully track overall demand trends
+
+Sharp demand spikes (promotions/holidays) remain challenging
+
+No systematic bias observed
+
+This indicates a stable and reliable forecasting system suitable for business planning.
 
 # Feature Importance & Business Insights
-🥇 Top Predictors
+Top Predictors
 
 sales_lag_7
 
@@ -155,38 +210,30 @@ rolling_std_7
 transactions
 
 Interpretation:
-Recent sales momentum and short-term volatility are the strongest drivers of future demand.
+Recent demand momentum and short-term volatility are the strongest drivers of future sales.
 
-🔻 Low-Impact Features
+Low-Impact Features
 
 Store state, type, cluster
 
-onpromotion
+Promotion flag
 
-oil_price_change
+Oil price change
 
 Interpretation:
-At an aggregated level, short-term demand behavior dominates macroeconomic and store-level factors.
-
-# Forecast Analysis
-
-Model accurately tracks overall demand trends
-
-Misses some sharp retail spikes (expected in real-world data)
-
-No consistent over- or under-prediction observed
-
-📌 Indicates a stable and reliable forecasting system suitable for business planning.
+At an aggregated level, short-term demand patterns dominate macroeconomic and store-level factors.
 
 # Key Learnings
 
-Machine learning significantly outperforms classical time series models for complex retail demand
+ML and DL outperform classical time-series models for complex retail data
 
-Lagged sales and rolling statistics are critical forecasting features
+Lag and rolling features are critical
 
-Time-aware validation is essential to avoid data leakage
+Time-aware validation prevents data leakage
 
 Business interpretation is as important as predictive accuracy
+
+GRU is highly effective for short-term demand forecasting
 
 # Technologies Used
 
@@ -202,24 +249,26 @@ Scikit-learn
 
 XGBoost
 
+TensorFlow / Keras
+
 # Future Enhancements
 
-Implement deep learning models (LSTM / GRU)
+Multivariate deep learning models
 
-Compare ML vs deep learning forecasting performance
+Store-level and product-level forecasting
 
-Extend forecasts to store- or product-level granularity
+Real-time deployment (Streamlit / FastAPI)
 
+Attention-based architectures (Transformers)
 
-# Data Folder
+# Data Availability
 
-Raw dataset is not included due to GitHub file size limits.
+The raw dataset is not included due to GitHub file size limits.
 
-Download dataset from:
+Download from Kaggle:
 https://www.kaggle.com/competitions/store-sales-time-series-forecasting/data
 
-
-# 👩‍💻 Author
+# Author
 
 Aqsa Abbasi
-Machine Learning | Time Series Forecasting 
+Machine Learning • Time Series Forecasting • Deep Learning
